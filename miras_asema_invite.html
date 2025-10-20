@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мирас &amp; Асема — Тойға шақыру</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fffaf2;--accent:#C19A6B;--glass: rgba(255,255,255,0.7)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.9), rgba(255,255,255,0)) , linear-gradient(180deg,#fff 0%, #fffaf2 100%);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+      background-image:
+        radial-gradient(ellipse at 10% 15%, rgba(255,220,200,0.6), transparent 15%),
+        radial-gradient(ellipse at 90% 85%, rgba(245,235,255,0.6), transparent 15%),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%23fff" stop-opacity="0.25"/><stop offset="1" stop-color="%23fff" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="%23C19A6B" stroke-opacity="0.12" stroke-width="2"><path d="M120 40 C170 10, 260 10, 300 40 C340 70, 380 120, 340 170 C300 220, 220 240, 160 200 C100 160, 80 80, 120 40 Z" fill="%23f7e9de"/><path d="M700 740 C660 700, 610 680, 560 690 C510 700, 470 740, 480 780 C490 820, 540 840, 600 820 C660 800, 740 780, 700 740 Z" fill="%23f7e9de"/></g></svg>');
+      background-size:cover, cover, contain;
+    }
+    .card{width:100%;max-width:880px;background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0.75));border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.08);backdrop-filter:blur(6px);display:grid;gap:16px;grid-template-columns:1fr 360px;align-items:center}
+    @media (max-width:760px){.card{grid-template-columns:1fr;padding:20px}}
+    .left{padding:16px}
+    .names{font-size:34px;font-weight:700;color:var(--accent);letter-spacing:0.4px}
+    .subtitle{font-weight:500;color:#5b5b5b;margin-top:6px}
+    .details{margin-top:14px;font-size:15px;color:#333;line-height:1.6}
+    .badge{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0.9));box-shadow:inset 0 -1px 0 rgba(0,0,0,0.02);font-weight:600;color:#6b4a2a}
+    .right{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .countdown{background:var(--glass);padding:10px 14px;border-radius:12px;text-align:center;min-width:220px}
+    .countdown .time{font-size:22px;font-weight:700;color:#2d2d2d}
+    .countdown .label{font-size:12px;color:#6b6b6b;margin-top:6px}
+    .music{display:flex;align-items:center;gap:10px}
+    .music button{border:0;background:var(--accent);color:white;padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .music .hint{font-size:13px;color:#4b4b4b}
+    .footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.05)}
+    .owner{font-size:13px;color:#4b4b4b}
+    .cta{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn.wh{background:#25D366;color:white}
+    .btn.copy{background:transparent;border:1px solid rgba(0,0,0,0.08)}
+    @media print{body{padding:0}.card{box-shadow:none;border-radius:0}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <section class="left">
+      <div class="names" id="title">Мирас &amp; Асема</div>
+      <div class="subtitle">Үйлeну тойына шақырамыз</div>
+      <div class="details">
+        <div><strong>Күні:</strong> 23.10.2025 (18:00)</div>
+        <div><strong>Орын:</strong> Меет мейрамханасы</div>
+        <div style="margin-top:8px;"><span class="badge">Той иесі: Сақтаған Сымбат</span></div>
+      </div>
+      <div style="margin-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <button class="btn wh" id="openMap" title="Мекенжайды ашу">Мекенжайды ашу</button>
+        <button class="btn copy" id="copyDetails">Мағлұматты көшіру</button>
+      </div>
+    </section>
+    <aside class="right">
+      <div class="countdown" aria-live="polite">
+        <div style="font-size:12px;color:#7a6a5a">Тойға дейін</div>
+        <div class="time" id="countdown">-- күн -- сағ -- мин -- сек</div>
+        <div class="label">23 Қазан 2025 ж.</div>
+      </div>
+      <div class="music">
+        <audio id="weddingSong" preload="none">
+          <source src="macan_l-mob4ik.com.mp3" type="audio/mpeg">
+          Сіздің шолғышыңыз аудио тегін қолдамайды.
+        </audio>
+        <div style="display:flex;flex-direction:column;align-items:flex-start">
+          <button id="playBtn">Ойнату</button>
+          <div class="hint">Той жыры</div>
+        </div>
+      </div>
+    </aside>
+    <div class="footer">
+      <div class="owner">Той иесі: Сақтаған Сымбат</div>
+      <div class="cta">
+        <button class="btn wh" id="rsvpWhatsapp">RSVP (WhatsApp)</button>
+        <button class="btn copy" id="printBtn">Басып шығару</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    const eventISO = '2025-10-23T18:00:00+06:00';
+    const eventPlaceQuery = encodeURIComponent('Меет мейрамханасы');
+    const target = new Date(eventISO).getTime();
+    const cdEl = document.getElementById('countdown');
+    function updateCountdown(){
+      const now = Date.now();
+      const diff = target - now;
+      if(diff<=0){ cdEl.textContent = 'Той басталды 🎉'; clearInterval(cdInterval); return }
+      const sec = Math.floor(diff/1000) % 60;
+      const min = Math.floor(diff/1000/60) % 60;
+      const hrs = Math.floor(diff/1000/3600) % 24;
+      const days = Math.floor(diff/1000/3600/24);
+      cdEl.textContent = `${days} күн ${hrs} сағ ${min} мин ${sec} сек`;
+    }
+    updateCountdown();
+    const cdInterval = setInterval(updateCountdown, 1000);
+    const audio = document.getElementById('weddingSong');
+    const playBtn = document.getElementById('playBtn');
+    let isPlaying = false;
+    playBtn.addEventListener('click', ()=>{
+      if(!isPlaying){
+        audio.play().catch(()=>{alert('Автовоспроизведение блокталған — ойнатқышты басыңыз.');});
+        playBtn.textContent = 'Тоқтату'; isPlaying=true;
+      } else { audio.pause(); playBtn.textContent='Ойнату'; isPlaying=false }
+    });
+    audio.addEventListener('ended', ()=>{ playBtn.textContent='Ойнату'; isPlaying=false });
+    document.getElementById('openMap').addEventListener('click', ()=>{
+      const url = `https://www.google.com/maps/search/?api=1&query=${eventPlaceQuery}`;
+      window.open(url, '_blank');
+    });
+    document.getElementById('copyDetails').addEventListener('click', async ()=>{
+      const text = `Мирас & Асема\nТой күні: 23.10.2025 (18:00)\nОрын: Меет мейрамханасы`;
+      try{ await navigator.clipboard.writeText(text); alert('Ақпарат буферге көшірілді — оны WhatsApp-та жіберіңіз.'); }
+      catch(e){ prompt('Төмендегі мәтінді көшіріп алыңыз:', text); }
+    });
+    document.getElementById('rsvpWhatsapp').addEventListener('click', ()=>{
+      const message = encodeURIComponent('Сәлеметсіз бе! Мирас пен Асемаға құттықтау айтқым келеді. Мен тойға қатысамын.');
+      const url = `https://wa.me/77009619940?text=${message}`;
+      window.open(url, '_blank');
+    });
+    document.getElementById('printBtn').addEventListener('click', ()=>{ window.print(); });
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ clearInterval(cdInterval); updateCountdown(); }
+  </script>
+</body>
+</html>
